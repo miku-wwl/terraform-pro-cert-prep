@@ -1,0 +1,23 @@
+id: 20-dynamic-validation
+title: Dynamic configuration, contracts, and sensitive state
+objectives:
+  - 2a
+  - 2c
+  - 2d
+  - 2e
+  - 2f
+difficulty: intermediate
+timebox_minutes: 45
+runtime: local
+localstack_support: unsupported
+terraform_version: 1.6.6
+services: []
+destructive: false
+prerequisites:
+  - 00-hcl-collections
+invariants:
+  - stable_semantic_rule_keys
+  - invalid_inputs_fail_early
+  - deterministic_outputs
+  - sensitive_output_is_redacted
+  - solution_tests_pass

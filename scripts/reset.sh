@@ -1,10 +1,11 @@
 #!/usr/bin/env bash
-set -euo pipefail
+set -eo pipefail
 
-ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT_DIR"
-
-find labs -type d -name .terraform -prune -exec rm -rf {} +
-find labs -type f \( -name '.terraform.lock.hcl' -o -name 'terraform.tfstate' -o -name 'terraform.tfstate.*' \) -delete
-
-echo "Terraform working directories and state files removed from labs/."
+script_dir="$(cd "$(dirname "$0")" && pwd)"
+lab_id="$1"
+[ -n "$lab_id" ] || {
+  echo "Usage: scripts/reset.sh <lab-id> [--force]" >&2
+  echo "Global state deletion is intentionally unsupported." >&2
+  exit 2
+}
+exec bash "$script_dir/lab.sh" reset "$lab_id" "$2"

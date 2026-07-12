@@ -1,0 +1,64 @@
+name: integration-localstack
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: localstack-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  solutions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_DEFAULT_REGION: us-east-1
+      LOCALSTACK_MODE: managed
+      LOCALSTACK_VERSION: 4.14.0
+      LOCALSTACK_PORT: 4566
+      LOCALSTACK_ENDPOINT: http://localhost:4566
+      LOCALSTACK_SERVICES: s3,iam,sts,ec2,dynamodb,sqs
+      COMPOSE_PROJECT_NAME: tfpro-ci
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.6.6
+          terraform_wrapper: false
+
+      - name: Start isolated LocalStack
+        shell: pwsh
+        run: pwsh -NoProfile -File ./scripts/localstack-up.ps1
+
+      - name: Verify toolchain and service capabilities
+        shell: pwsh
+        run: pwsh -NoProfile -File ./scripts/lab.ps1 doctor
+
+      - name: Apply, grade, and reset every reference solution
+        shell: pwsh
+        run: pwsh -NoProfile -File ./scripts/verify-solutions.ps1
+
+      - name: Assert starter-state cleanliness
+        shell: bash
+        run: |
+          if find . -path './.git' -prune -o \
+            \( -name '.terraform' -o -name 'terraform.tfstate*' -o -name '*.tfplan' \) \
+            -print | grep -q .; then
+            echo 'Runtime Terraform artifact found in repository'
+            exit 1
+          fi
+          test ! -d .work || test -z "$(find .work -mindepth 1 -print -quit)"
+          git diff --exit-code
+
+      - name: Stop isolated LocalStack
+        if: always()
+        shell: bash
+        run: docker compose -f compose.yaml down --volumes --remove-orphans

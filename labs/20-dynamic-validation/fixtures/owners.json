@@ -1,0 +1,7 @@
+{
+  "api": "platform",
+  "worker": "data",
+  "admin": "security",
+  "metrics": "observability"
+}
+

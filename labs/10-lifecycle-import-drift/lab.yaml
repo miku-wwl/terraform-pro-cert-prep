@@ -1,0 +1,28 @@
+id: 10-lifecycle-import-drift
+title: Recover ownership, import resources, and reconcile drift
+objectives:
+  - 1a
+  - 1b
+  - 1c
+  - 1d
+  - 1e
+  - 2b
+  - 2d
+difficulty: advanced
+timebox_minutes: 45
+runtime: localstack
+localstack_support: required
+terraform_version: 1.6.6
+services:
+  - s3
+  - iam
+  - sts
+destructive: true
+prerequisites:
+  - 00-hcl-collections
+invariants:
+  - imports_do_not_recreate_resources
+  - runbook_object_exists_but_is_not_in_state
+  - drift_is_reconciled
+  - final_plan_has_no_changes
+

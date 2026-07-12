@@ -1,0 +1,26 @@
+id: 30-module-refactor
+title: State-safe module refactor and interface evolution
+objectives:
+  - 1e
+  - 2d
+  - 2e
+  - 4a
+  - 4b
+  - 4c
+  - 4d
+difficulty: advanced
+timebox_minutes: 60
+runtime: local
+localstack_support: unsupported
+terraform_version: 1.6.6
+services: []
+destructive: false
+prerequisites:
+  - 00-hcl-collections
+invariants:
+  - baseline_applied_in_same_state
+  - no_resource_replacement
+  - stable_resource_ids
+  - zero_add_change_destroy
+  - versioned_module_contract
+

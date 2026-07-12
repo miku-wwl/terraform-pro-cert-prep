@@ -1,0 +1,11 @@
+* text=auto
+
+*.sh text eol=lf
+Makefile text eol=lf
+*.tf text eol=lf
+*.hcl text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.json text eol=lf
+*.csv text eol=lf
+.terraform-version text eol=lf

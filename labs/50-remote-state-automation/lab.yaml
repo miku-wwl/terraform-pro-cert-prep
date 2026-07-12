@@ -1,0 +1,32 @@
+id: 50-remote-state-automation
+title: Migrate remote state and build a non-interactive plan pipeline
+objectives:
+  - 1a
+  - 1b
+  - 1c
+  - 1d
+  - 1e
+  - 3a
+  - 3b
+  - 3c
+  - 3d
+difficulty: advanced
+timebox_minutes: 90
+runtime: localstack
+localstack_support: required
+terraform_version: 1.6.6
+services:
+  - s3
+  - dynamodb
+  - ec2
+destructive: true
+prerequisites:
+  - 30-module-refactor
+invariants:
+  - backend_bootstrap_keeps_local_state
+  - producer_and_consumer_use_distinct_backend_keys
+  - terraform_1_6_uses_dynamodb_locking
+  - backend_credentials_come_only_from_environment
+  - remote_state_exposes_a_minimal_contract
+  - automation_is_non_interactive
+  - teardown_order_is_consumer_producer_bootstrap

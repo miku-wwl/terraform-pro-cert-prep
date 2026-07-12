@@ -1,0 +1,2 @@
+Keep this runbook available after Terraform stops managing it.
+

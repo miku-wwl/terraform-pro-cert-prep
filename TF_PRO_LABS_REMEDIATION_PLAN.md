@@ -1,6 +1,29 @@
 # Terraform Professional Labs 整改施工文档
 
-> 状态：Draft  
+## 当前实施状态（2026-07-12）
+
+本轮已经完成从旧 challenge 目录到统一 Professional lab 主线的施工：
+
+| 阶段 | 状态 | 已交付 |
+|---|---|---|
+| Phase 0 | 完成 | 官方边界、Terraform 1.6.6、provider/LocalStack 决策 |
+| Phase 1 | 完成 | 固定版本 Compose、外部实例复用、服务探测、安全启停 |
+| Phase 2 | 完成 | metadata、`.work` runner、黑盒 grader、静态与 integration CI |
+| Phase 3 | 完成 | 00/30/60 迁移增强，旧重复目录删除 |
+| Phase 4 | 完成 | 10/20/40/50 新核心实验 |
+| Phase 5 | 完成 | 70 capstone 与 HCP Terraform 场景题库 |
+| Phase 6 | 部分完成 | 英文题面、timebox、points/checkpoints、cleanup 已完成；exam mode、4 小时组合练习、ADR/release notes 留作发布迭代 |
+
+本机验收使用 Terraform 1.6.6 和隔离的 LocalStack 4.14.0，八个
+reference solution 均完成 setup/apply/grade/reset；LocalStack 实验
+10/40/50/70 的远端资源在 reset 后无残留。Linux 验收由
+`.github/workflows/` 在干净 runner 上重复执行。
+
+交付仓库保持 starter 状态：`starter/` 保留 TODO/故障/待迁移状态，
+`solution/` 与 canonical grader 分离，`.work`、state、plan、日志和
+`.terraform` 不进入版本控制。
+
+> 状态：Implemented baseline（Phase 6 发布增强待续）
 > 基线日期：2026-07-11  
 > 目标考试：HashiCorp Certified: Terraform Authoring and Operations Professional（AWS）  
 > 考试 Terraform 基线：1.6.x  

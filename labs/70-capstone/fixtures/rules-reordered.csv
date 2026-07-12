@@ -1,0 +1,4 @@
+key,protocol,from_port,to_port,cidr,description,enabled
+legacy-admin,tcp,22,22,0.0.0.0/0,Disabled legacy access,false
+metrics,tcp,9100,9100,10.70.1.0/24,Node metrics,true
+https,tcp,443,443,10.70.0.0/16,Private HTTPS,true

@@ -1,0 +1,28 @@
+id: 60-debugging
+title: Layered Terraform troubleshooting and state recovery
+objectives:
+  - 1a
+  - 1e
+  - 2a
+  - 3c
+  - 5a
+  - 5b
+  - 5d
+difficulty: advanced
+timebox_minutes: 60
+runtime: local
+localstack_support: unsupported
+terraform_version: 1.6.6
+services: []
+destructive: false
+starter_expected_failure: true
+prerequisites:
+  - 20-dynamic-validation
+invariants:
+  - layered_diagnosis_before_repair
+  - dependency_lock_recovered
+  - baseline_applied_in_same_state
+  - state_addresses_migrated
+  - resource_ids_preserved
+  - drift_reconciled
+  - zero_add_change_destroy

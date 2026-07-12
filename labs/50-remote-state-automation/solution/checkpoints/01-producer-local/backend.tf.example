@@ -1,0 +1,1 @@
+# No backend block: Terraform uses local state for the initial apply.

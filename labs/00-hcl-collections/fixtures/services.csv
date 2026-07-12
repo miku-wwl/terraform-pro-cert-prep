@@ -1,0 +1,5 @@
+service,owner,environment,port,enabled,tier
+api,platform,prod,443,true,critical
+worker,data,prod,8443,true,standard
+admin,platform,dev,9443,false,internal
+metrics,observability,prod,9090,true,standard

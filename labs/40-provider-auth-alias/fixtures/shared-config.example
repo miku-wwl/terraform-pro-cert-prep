@@ -1,0 +1,9 @@
+# Analysis-only example. This file is not loaded by the lab.
+[profile tfpro-human]
+region = us-east-1
+role_arn = arn:aws:iam::111122223333:role/TerraformOperator
+source_profile = tfpro-source
+role_session_name = tfpro-lab
+
+[profile tfpro-source]
+region = us-east-1

@@ -1,0 +1,28 @@
+id: 40-provider-auth-alias
+title: Provider authentication, aliases, and module wiring
+objectives:
+  - 2b
+  - 2f
+  - 3a
+  - 5a
+  - 5b
+  - 5c
+  - 5d
+difficulty: advanced
+timebox_minutes: 45
+runtime: localstack
+localstack_support: required
+terraform_version: 1.6.6
+services:
+  - s3
+  - sts
+destructive: false
+prerequisites:
+  - 20-dynamic-validation
+invariants:
+  - provider_credentials_are_not_stored_in_configuration
+  - root_module_owns_provider_configurations
+  - child_module_declares_configuration_aliases
+  - recovery_resources_use_aliased_provider
+  - dependency_lockfile_is_reproducible
+  - final_plan_has_no_changes

@@ -1,0 +1,26 @@
+name: ${COMPOSE_PROJECT_NAME:-tfpro-labs}
+
+services:
+  localstack:
+    image: localstack/localstack:${LOCALSTACK_VERSION:-4.14.0}
+    ports:
+      - "${LOCALSTACK_PORT:-4566}:4566"
+    environment:
+      AWS_DEFAULT_REGION: ${LOCALSTACK_REGION:-us-east-1}
+      GATEWAY_LISTEN: 0.0.0.0:4566
+      PERSISTENCE: "1"
+      SERVICES: ${LOCALSTACK_SERVICES:-s3,iam,sts,ec2,dynamodb,sqs}
+    volumes:
+      - localstack-data:/var/lib/localstack
+    labels:
+      io.tfpro-labs.managed: "true"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://localhost:4566/_localstack/health >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+      start_period: 10s
+    restart: unless-stopped
+
+volumes:
+  localstack-data:

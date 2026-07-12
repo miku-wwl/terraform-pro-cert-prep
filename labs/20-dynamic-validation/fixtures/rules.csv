@@ -1,0 +1,6 @@
+service,environment,protocol,port,cidr,enabled
+api,prod,tcp,443,10.20.0.0/16,true
+worker,prod,tcp,8443,10.30.0.0/16,true
+admin,dev,tcp,9443,10.10.0.0/16,true
+metrics,prod,tcp,9090,10.40.0.0/16,false
+
