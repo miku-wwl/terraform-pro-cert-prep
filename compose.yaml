@@ -9,7 +9,7 @@ services:
       AWS_DEFAULT_REGION: ${LOCALSTACK_REGION:-us-east-1}
       GATEWAY_LISTEN: 0.0.0.0:4566
       PERSISTENCE: "1"
-      SERVICES: ${LOCALSTACK_SERVICES:-s3,iam,sts,ec2,dynamodb,sqs}
+      SERVICES: ${LOCALSTACK_SERVICES:-s3,iam,sts,ec2,dynamodb}
     volumes:
       - localstack-data:/var/lib/localstack
     labels:

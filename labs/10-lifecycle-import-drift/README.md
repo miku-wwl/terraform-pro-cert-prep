@@ -27,7 +27,7 @@ state.
 From the repository root:
 
 ~~~bash
-./scripts/lab.sh setup 10-lifecycle-import-drift
+bash ./scripts/lab.sh setup 10-lifecycle-import-drift
 cd .work/10-lifecycle-import-drift
 terraform init
 ~~~
@@ -120,8 +120,8 @@ corresponding refresh-only apply.
 ## Grade and reset
 
 ~~~bash
-./scripts/lab.sh grade 10-lifecycle-import-drift
-./scripts/lab.sh reset 10-lifecycle-import-drift
+bash ./scripts/lab.sh grade 10-lifecycle-import-drift
+bash ./scripts/lab.sh reset 10-lifecycle-import-drift
 ~~~
 
 Reset deletes the unmanaged runbook object before destroying the bucket. It

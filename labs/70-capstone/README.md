@@ -27,7 +27,7 @@ Timebox: 90 minutes. Suggested score: 100 points.
 ## Setup
 
 ~~~bash
-./scripts/lab.sh setup 70-capstone
+bash ./scripts/lab.sh setup 70-capstone
 cd .work/70-capstone
 ~~~
 
@@ -115,8 +115,8 @@ workspaces are a different remote execution and state construct.
 From the repository root:
 
 ~~~bash
-./scripts/lab.sh grade 70-capstone
-./scripts/lab.sh reset 70-capstone --force
+bash ./scripts/lab.sh grade 70-capstone
+bash ./scripts/lab.sh reset 70-capstone --force
 ~~~
 
 The grader checks configuration, state addresses, remote resources, exact

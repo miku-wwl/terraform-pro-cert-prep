@@ -27,7 +27,7 @@ faithfully reproduce IAM authorization boundaries or `AssumeRole` enforcement.
 ## Start
 
 ```bash
-./scripts/lab.sh setup 40-provider-auth-alias
+bash ./scripts/lab.sh setup 40-provider-auth-alias
 cd .work/40-provider-auth-alias
 ```
 
@@ -131,8 +131,8 @@ Use `fixtures/provider-debug-cases.md` for the troubleshooting drill.
 From the repository root:
 
 ```bash
-./scripts/lab.sh grade 40-provider-auth-alias
-./scripts/lab.sh reset 40-provider-auth-alias --force
+bash ./scripts/lab.sh grade 40-provider-auth-alias
+bash ./scripts/lab.sh reset 40-provider-auth-alias --force
 ```
 
 PowerShell:

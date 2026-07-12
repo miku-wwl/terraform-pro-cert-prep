@@ -19,7 +19,7 @@ exit codes. It maps primarily to objectives 1a-1e and 3a-3d.
 From the repository root:
 
 ~~~bash
-./scripts/lab.sh setup 50-remote-state-automation
+bash ./scripts/lab.sh setup 50-remote-state-automation
 cd .work/50-remote-state-automation
 ~~~
 
@@ -135,8 +135,8 @@ Do not place `-auto-approve` on an unsaved speculative plan in CI.
 ## Grade and reset
 
 ~~~bash
-./scripts/lab.sh grade 50-remote-state-automation
-./scripts/lab.sh reset 50-remote-state-automation --force
+bash ./scripts/lab.sh grade 50-remote-state-automation
+bash ./scripts/lab.sh reset 50-remote-state-automation --force
 ~~~
 
 On PowerShell use `pwsh ./scripts/lab.ps1 ... -Force`. Grading verifies both

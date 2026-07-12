@@ -73,7 +73,7 @@ the labeled Compose service owned by this repository.
 The default LocalStack service set is:
 
 ~~~text
-s3,iam,sts,ec2,dynamodb,sqs
+s3,iam,sts,ec2,dynamodb
 ~~~
 
 An existing endpoint that exposes only some of those services will fail
@@ -170,6 +170,3 @@ fixture, negative-invariant, and state-aware grading patterns in
 `b335712`](https://github.com/zealvora/tfpro-challenges/tree/b33571284569a9192ee89b95f4acb6d144a86885).
 No challenge text or code is copied; the referenced repository did not publish
 a license at review time.
-
-The detailed remediation decisions and objective mapping are in
-`TF_PRO_LABS_REMEDIATION_PLAN.md`.

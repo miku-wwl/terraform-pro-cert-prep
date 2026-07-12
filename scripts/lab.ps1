@@ -253,7 +253,7 @@ switch ($Command) {
             @($env:LOCALSTACK_SERVICES -split "," | ForEach-Object { $_.Trim() } | Where-Object { $_ })
         }
         else {
-            @("s3", "iam", "sts", "ec2", "dynamodb", "sqs")
+            @("s3", "iam", "sts", "ec2", "dynamodb")
         }
         if (-not (Test-LocalStack -RequiredServices $defaultServices)) {
             Write-Host "Run pwsh ./scripts/localstack-up.ps1 or configure an external endpoint with the required services."

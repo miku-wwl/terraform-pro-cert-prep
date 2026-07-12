@@ -15,7 +15,7 @@
 从仓库根目录执行统一 runner（可用时）：
 
 ```bash
-./scripts/lab.sh setup 00-hcl-collections
+bash ./scripts/lab.sh setup 00-hcl-collections
 ```
 
 也可以直接在 starter 中练习：

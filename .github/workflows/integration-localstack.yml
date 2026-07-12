@@ -23,7 +23,7 @@ jobs:
       LOCALSTACK_VERSION: 4.14.0
       LOCALSTACK_PORT: 4566
       LOCALSTACK_ENDPOINT: http://localhost:4566
-      LOCALSTACK_SERVICES: s3,iam,sts,ec2,dynamodb,sqs
+      LOCALSTACK_SERVICES: s3,iam,sts,ec2,dynamodb
       COMPOSE_PROJECT_NAME: tfpro-ci
 
     steps:

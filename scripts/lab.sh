@@ -124,7 +124,7 @@ case "$command_name" in
       failed=1
     fi
     services="$LOCALSTACK_SERVICES"
-    [ -n "$services" ] || services="s3,iam,sts,ec2,dynamodb,sqs"
+    [ -n "$services" ] || services="s3,iam,sts,ec2,dynamodb"
     service_words="$(echo "$services" | tr ',' ' ')"
     check_localstack "$(get_endpoint)" $service_words || failed=1
     [ "$failed" -eq 0 ] || exit 1
